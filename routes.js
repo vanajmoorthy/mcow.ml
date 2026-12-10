@@ -1,5 +1,4 @@
 const shortModel = require("./models/short");
-const fetch = require("node-fetch");
 const passport = require("passport");
 const User = require("./models/User");
 const bcrypt = require("bcrypt");
@@ -117,9 +116,11 @@ module.exports = (app) => {
 		res.render("login", { error: req.flash("error") });
 	});
 
-	app.get("/logout", (req, res) => {
-		req.logout();
-		res.redirect("/");
+	app.get("/logout", (req, res, next) => {
+		req.logout((err) => {
+			if (err) return next(err);
+			res.redirect("/");
+		});
 	});
 
 	// Setup admin
